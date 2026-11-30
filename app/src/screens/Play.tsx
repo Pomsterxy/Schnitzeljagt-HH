@@ -29,6 +29,8 @@ import { MapView } from '../components/MapView';
 import { Gallery } from '../components/Gallery';
 import { PinDialog } from '../components/PinDialog';
 import { ReadAloud } from '../components/ReadAloud';
+import { WayRiddle } from '../components/WayRiddle';
+import { prefetchDirections } from '../lib/directions';
 import { TaskCard } from '../components/TaskCard';
 import { NearbyCaches } from '../components/NearbyCaches';
 import { Breath } from '../components/Breath';
@@ -94,7 +96,11 @@ export function Play({ onFinish, onHome, onBack }: { onFinish: () => void; onHom
   // Karten der Tour für offline vorladen (einmal pro Tour)
   useEffect(() => {
     if (!game) return;
-    const t = setTimeout(() => void prefetchTour(game.id, game.config.start, game.stops.map(stopCoords)), 1500);
+    const t = setTimeout(() => {
+      void prefetchTour(game.id, game.config.start, game.stops.map(stopCoords));
+      // Weg-Rätsel für alle Etappen (nur Koordinaten der Ziele, nicht der eigene Standort)
+      void prefetchDirections(game.id, [game.config.start, ...game.stops.map(stopCoords)]);
+    }, 1500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game?.id]);
@@ -422,6 +428,8 @@ function Navigate({ game, station, onPin }: { game: Game; station: Station; onPi
         </div>
         <ReadAloud text={station.riddle} label="Rätsel vorlesen" />
       </div>
+
+      <WayRiddle game={game} points={[game.config.start, ...game.stops.map(stopCoords)]} targetLabel={adventure && !quiet ? 'Das Ziel' : `„${station.title}“`} />
 
       {showWay && (
         <details className="wayfinding slidedown" open={adventure}>
@@ -873,6 +881,7 @@ function PauseView({ game, poi }: { game: Game; poi: Poi }) {
           height={260}
         />
       </div>
+      {!arrived && <WayRiddle game={game} points={[game.config.start, ...game.stops.map(stopCoords)]} targetLabel="Der Pausenort" />}
       {arrived && <TalkCard pools={['pause']} seed={game.config.seed + game.index} youngest={youngestGroup(game.team.members.map((m) => m.age))} title="Pausen-Frage" />}
       <button type="button" className="btn big primary" onClick={() => { play('unlock'); nextStop(false); }}>
         {arrived ? 'Pause beendet – weiter' : 'Pause überspringen'}
@@ -1046,6 +1055,7 @@ function WaypointView({ game, poi }: { game: Game; poi: Poi }) {
               )}
             </div>
           </div>
+          <WayRiddle game={game} points={[game.config.start, ...game.stops.map(stopCoords)]} targetLabel="Das Zwischenziel" />
           {dist !== null && <Compass dist={dist} brg={brg} heading={pos.heading} />}
           <div className="rise">
             <MapView

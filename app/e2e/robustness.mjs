@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-import { answerQuiz, planTour } from './chat.mjs';
+import { answerQuiz, planTour, stubRouting } from './chat.mjs';
 
 const URL = process.argv[2] ?? 'http://localhost:4173/';
 // PW_PROXY: optionaler Proxy (z. B. in abgeschotteten Umgebungen)
@@ -352,6 +352,7 @@ async function context_check(page) {
     await rctx.close();
   }
   const friend = await (await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['geolocation'], geolocation: { latitude: 53.59078, longitude: 10.01519, accuracy: 10 } })).newPage();
+  await stubRouting(friend);
   await friend.goto(link);
   await friend.getByTestId('chat-input').fill('Eingeladene');
   await friend.getByRole('button', { name: 'Senden' }).click();
@@ -377,6 +378,7 @@ async function context_check(page) {
     const rctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['geolocation'], geolocation: { latitude: 53.59078, longitude: 10.01519, accuracy: 10 } });
     await rctx.route(/tile\.openstreetmap\.org/, (r) => r.fulfill({ status: 204, body: '' }));
     const rp = await rctx.newPage();
+    await stubRouting(rp);
     await rp.goto(`${URL}?result=${code}`);
     await rp.getByTestId('compare').waitFor();
     if (!(await rp.getByTestId('leaderboard').innerText()).includes('Die Herausforderer')) fail('Rangliste zeigt das andere Team nicht');

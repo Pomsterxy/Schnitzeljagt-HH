@@ -87,6 +87,9 @@ export function Legal() {
           <li>
             <strong>Urban Data Platform Hamburg</strong> (api.hamburg.de, Landesbetrieb Geoinformation und Vermessung) liefert für den Baum-Detektiv den nächsten Straßenbaum. Gesendet wird ein kleiner Kartenausschnitt um das Zwischenziel (nicht euer Standort) und wie bei jeder Website eure IP-Adresse.
           </li>
+          <li>
+            <strong>Routendienst der OpenStreetMap-Community</strong> (FOSSGIS e. V., routing.openstreetmap.de) berechnet beim Tourstart die Fußwege für die Weg-Rätsel. Gesendet werden nur die Koordinaten der Stationen und Zwischenziele (nicht euer Standort) und wie bei jeder Website eure IP-Adresse. Wegdaten © OpenStreetMap-Mitwirkende (ODbL).
+          </li>
           <li>Links zu Wikipedia, Geocaching.com oder Quellen öffnen sich nur, wenn ihr sie antippt.</li>
         </ul>
         <p>Schriften und Bilder der Stationen sind in der App enthalten und werden nicht von fremden Servern geladen.</p>

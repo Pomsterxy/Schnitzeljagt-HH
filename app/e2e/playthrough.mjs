@@ -81,6 +81,7 @@ let treasure = false;
 let pauses = 0;
 let waypoints = 0;
 let extras = 0;
+let wayChecked = false;
 let guard = 0;
 while (guard++ < 40) {
   const state = await coordsOf();
@@ -164,6 +165,19 @@ while (guard++ < 40) {
   await page.waitForTimeout(500);
   if (await page.getByTestId('arrived').count()) throw new Error('Station schon vor Ankunft freigeschaltet!');
   if (await page.locator('.task-card').count()) throw new Error('Aufgabe vor Ankunft sichtbar!');
+  // Weg-Rätsel: erscheint, sobald die Etappen geladen sind, und blättert weiter
+  if (stations === 0 && !wayChecked) {
+    const way = page.getByTestId('way-riddle');
+    if (await way.count() || (await way.waitFor({ timeout: 6000 }).then(() => true).catch(() => false))) {
+      const first = await page.getByTestId('way-text').innerText();
+      await page.getByTestId('way-next').click();
+      await page.waitForTimeout(250);
+      const second = await page.getByTestId('way-text').innerText();
+      if (first === second) errors.push('Weg-Rätsel blättert nicht weiter');
+      console.log('Weg-Rätsel:', first.slice(0, 70), '…');
+      wayChecked = true;
+    } else errors.push('Weg-Rätsel erscheint nicht');
+  }
   if (stations === 0) await snap('navigate');
   if (NAV === 'adventure' && stations === 0) {
     await page.getByRole('button', { name: /Heiß oder kalt/ }).click();
