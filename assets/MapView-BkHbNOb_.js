@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/MapViewImpl-l4yo3Juk.js","assets/index-ImYaVscp.js","assets/index-BKvKH6-n.css","assets/MapViewImpl-CIGW-MKW.css"])))=>i.map(i=>d[i]);
+import{j as e,r as t,a0 as i}from"./index-ImYaVscp.js";const r=t.lazy(()=>i(()=>import("./MapViewImpl-l4yo3Juk.js"),__vite__mapDeps([0,1,2,3])).then(a=>({default:a.MapView})));function l(a){return e.jsx(t.Suspense,{fallback:e.jsx("div",{className:"map-wrap map-loading",style:{height:a.height??300},"aria-hidden":"true"}),children:e.jsx(r,{...a})})}export{l as M};
