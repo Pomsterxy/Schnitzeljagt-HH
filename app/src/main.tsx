@@ -14,6 +14,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { restoreMirrorIfEmpty } from './lib/storage';
 import { watchKeyboard } from './lib/keyboard';
 import { watchErrors } from './lib/errorlog';
+import { watchReveal } from './lib/reveal';
+import './lib/power';
 
 watchErrors();
 watchKeyboard();
@@ -47,6 +49,8 @@ registerSW({
 void restoreMirrorIfEmpty().then((restored) => {
   if (restored) location.reload();
 });
+
+watchReveal(document.getElementById('root')!);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

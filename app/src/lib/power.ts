@@ -5,6 +5,9 @@ import { loadJSON, saveJSON } from './storage';
 const KEY = 'hh-hunt:powerSave';
 let on = loadJSON<boolean>(KEY, false);
 const listeners = new Set<() => void>();
+/** Im Stromsparmodus keine Glas-Effekte (Weichzeichner kostet Akku) */
+const mark = () => document.documentElement.toggleAttribute('data-power', on);
+if (typeof document !== 'undefined') mark();
 
 export function getPowerSave(): boolean {
   return on;
@@ -12,6 +15,7 @@ export function getPowerSave(): boolean {
 export function setPowerSave(v: boolean): void {
   on = v;
   saveJSON(KEY, v);
+  mark();
   listeners.forEach((l) => l());
 }
 export function subscribePowerSave(l: () => void): () => void {
