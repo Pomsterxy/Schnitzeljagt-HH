@@ -80,7 +80,7 @@ function useWakeLock(enabled: boolean) {
 }
 
 
-export function Play({ onFinish, onHome }: { onFinish: () => void; onHome: () => void }) {
+export function Play({ onFinish, onHome, onBack }: { onFinish: () => void; onHome: () => void; onBack?: () => void }) {
   const { game } = useGame();
   const pos = usePosition();
   const sound = useSoundOn();
@@ -157,6 +157,19 @@ export function Play({ onFinish, onHome }: { onFinish: () => void; onHome: () =>
   return (
     <div className={`screen play${quiet ? ' quiet-screen' : ''}${night ? ' night' : ''}`} data-target={stopCoords(stop).join(',')}>
       <header className="play-head" style={night ? { background: 'rgba(11,18,32,0.8)' } : quiet ? { background: 'rgba(238,237,234,0.85)' } : undefined}>
+        <button
+          type="button"
+          className="icon-btn plain back-btn"
+          data-testid="tour-back"
+          aria-label="Zurück (Spielstand bleibt)"
+          onClick={() => {
+            play('tap');
+            (onBack ?? onHome)();
+          }}
+          style={night ? { background: 'rgba(255,255,255,0.12)', color: '#fff' } : undefined}
+        >
+          <Icon name="back" size={20} width={2.6} />
+        </button>
         <button type="button" className="icon-btn plain" onClick={() => { play('tap'); setMenu(true); }} aria-label="Menü" style={night ? { background: 'rgba(255,255,255,0.12)', color: '#fff' } : undefined}>
           <Icon name="more" size={20} width={3} />
         </button>

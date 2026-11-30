@@ -1398,3 +1398,4 @@ html[data-power] *, html[data-power] *::before { -webkit-backdrop-filter: none !
 .reveal.in { opacity: 1; transform: none; filter: none; }
 .gallery img.fade { animation: imgIn 0.7s var(--glide) both; }
 @keyframes imgIn { from { opacity: 0; filter: blur(8px); transform: scale(1.02); } to { opacity: 1; filter: none; transform: none; } }
+.play-head .back-btn { width: 36px; height: 36px; }

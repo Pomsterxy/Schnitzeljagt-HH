@@ -401,5 +401,29 @@ async function context_check(page) {
   await ctx.close();
 }
 
+// Zurück: Knopf in der Tour und Zurück-Taste des Handys führen zur vorherigen Seite, der Spielstand bleibt
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['geolocation'], geolocation: { latitude: 53.59078, longitude: 10.01519, accuracy: 10 } });
+  await ctx.route(/tile\.openstreetmap\.org/, (r) => r.fulfill({ status: 204, body: '' }));
+  const page = await ctx.newPage();
+  await page.goto(URL);
+  await planTour(page, { team: 'Zurück' });
+  const idx = () => page.evaluate(() => JSON.parse(localStorage.getItem('hh-hunt:game')).index);
+  const before = await idx();
+  await page.getByTestId('tour-back').click();
+  await page.locator('.home-v4').waitFor();
+  if (!(await page.getByRole('button', { name: 'Weiterspielen' }).count())) fail('Nach "Zurück" fehlt "Weiterspielen" auf der Startseite');
+  await page.getByRole('button', { name: 'Weiterspielen' }).click();
+  await page.locator('.play').waitFor();
+  if ((await idx()) !== before) fail('Spielstand nach "Zurück" verändert');
+  // Zurück-Taste/-Geste des Handys
+  await page.goBack();
+  await page.locator('.home-v4').waitFor({ timeout: 5000 });
+  await page.goForward();
+  await page.locator('.play').waitFor({ timeout: 5000 });
+  console.log('✓ Zurück: Knopf in der Tour und Zurück-Taste gehen zur vorherigen Seite, Spielstand bleibt');
+  await ctx.close();
+}
+
 await browser.close();
 console.log('OK – alle Sonderfälle bestanden');
