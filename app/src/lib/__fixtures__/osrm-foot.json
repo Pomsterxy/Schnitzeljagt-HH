@@ -1,0 +1,182 @@
+{
+ "code": "Ok",
+ "routes": [
+  {
+   "distance": 1180.5,
+   "legs": [
+    {
+     "steps": [
+      {
+       "distance": 2,
+       "name": "",
+       "maneuver": {
+        "type": "depart",
+        "modifier": "straight",
+        "location": [
+         10.015345,
+         53.590788
+        ],
+        "bearing_before": 0,
+        "bearing_after": 90
+       }
+      },
+      {
+       "distance": 68.4,
+       "name": "",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "right",
+        "location": [
+         10.015375,
+         53.590788
+        ],
+        "bearing_before": 90,
+        "bearing_after": 174
+       }
+      },
+      {
+       "distance": 66.9,
+       "name": "",
+       "maneuver": {
+        "type": "end of road",
+        "modifier": "left",
+        "location": [
+         10.015458,
+         53.590175
+        ],
+        "bearing_before": 174,
+        "bearing_after": 95
+       }
+      },
+      {
+       "distance": 329.7,
+       "name": "Wiesendamm",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "left",
+        "location": [
+         10.016091,
+         53.58991
+        ],
+        "bearing_before": 181,
+        "bearing_after": 104
+       }
+      },
+      {
+       "distance": 104.9,
+       "name": "Goldbekufer",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "sharp right",
+        "location": [
+         10.020928,
+         53.589218
+        ],
+        "bearing_before": 101,
+        "bearing_after": 229
+       }
+      },
+      {
+       "distance": 175.9,
+       "name": "",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "left",
+        "location": [
+         10.019703,
+         53.588622
+        ],
+        "bearing_before": 230,
+        "bearing_after": 140
+       }
+      },
+      {
+       "distance": 15.2,
+       "name": "Hanssensweg",
+       "maneuver": {
+        "type": "end of road",
+        "modifier": "right",
+        "location": [
+         10.021421,
+         53.587446
+        ],
+        "bearing_before": 139,
+        "bearing_after": 230
+       }
+      },
+      {
+       "distance": 166.3,
+       "name": "",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "left",
+        "location": [
+         10.021243,
+         53.58736
+        ],
+        "bearing_before": 230,
+        "bearing_after": 144
+       }
+      },
+      {
+       "distance": 73.1,
+       "name": "Stammannstraße",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "right",
+        "location": [
+         10.022872,
+         53.586224
+        ],
+        "bearing_before": 137,
+        "bearing_after": 232
+       }
+      },
+      {
+       "distance": 161.9,
+       "name": "Jean-Paul-Weg",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "left",
+        "location": [
+         10.022024,
+         53.585804
+        ],
+        "bearing_before": 229,
+        "bearing_after": 143
+       }
+      },
+      {
+       "distance": 16.2,
+       "name": "Jarrestraße",
+       "maneuver": {
+        "type": "turn",
+        "modifier": "left",
+        "location": [
+         10.023147,
+         53.584525
+        ],
+        "bearing_before": 157,
+        "bearing_after": 68
+       }
+      },
+      {
+       "distance": 0,
+       "name": "Jarrestraße",
+       "maneuver": {
+        "type": "arrive",
+        "modifier": "left",
+        "location": [
+         10.023377,
+         53.584575
+        ],
+        "bearing_before": 70,
+        "bearing_after": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

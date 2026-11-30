@@ -1,6 +1,14 @@
 // Tourplanung im Chat mit Lilli durchklicken (gemeinsam für alle e2e-Skripte)
 // Der Chat hat 6 Fragen: Team, Wer ist dabei, Stadtteile, Dauer, Start, PIN.
 // Thema, Wege, Navigation und Extras werden danach unter "Anpassen" gesetzt.
+import { readFileSync } from 'node:fs';
+const ROUTE_FIXTURE = readFileSync(new URL('../src/lib/__fixtures__/osrm-foot.json', import.meta.url), 'utf8');
+
+/** Fußweg-Routendienst im Test nachstellen (immer dieselbe Beispielroute), damit der freie Dienst geschont wird */
+export async function stubRouting(page) {
+  await page.route(/routing\.openstreetmap\.de/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: ROUTE_FIXTURE }));
+}
+
 const chip = (page, name) => page.locator('.composer .chip', { hasText: name }).first();
 
 export async function planTour(page, o = {}) {
@@ -29,6 +37,7 @@ export async function planTour(page, o = {}) {
     const mm = time.map((_, i) => (o.rain && i === 1 ? 1.2 : 0));
     return r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ hourly: { time, precipitation_probability: p, precipitation: mm } }) });
   });
+  await stubRouting(page);
   // Straßenbaumkataster im Test nachstellen: ein Baum direkt am angefragten Ort
   await page.route(/api\.hamburg\.de\/datasets\/v1\/strassenbaumkataster/, (r) => {
     const bbox = new URL(r.request().url()).searchParams.get('bbox').split(',').map(Number);

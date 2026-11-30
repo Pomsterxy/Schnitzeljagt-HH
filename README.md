@@ -12,6 +12,7 @@ ruhigen Modus ohne Punkte.
 - **Zwei Navigationsmodi**: Karte mit Richtungspfeil oder Abenteuer (nur Rätsel, Heiß/Kalt kostet Punkte)
 - **Altersstufen**: Kinder 6–9, Kinder 10–13, Teens/Erwachsene
 - **Aufgabentypen**: Quiz, Schätzen, Zählen, Beobachten, Foto, Nachdenken
+- **Weg-Rätsel**: Der echte Fußweg zum nächsten Ziel (OpenStreetMap, Routendienst der FOSSGIS) wird zu kleinen Rätseln: „Geht in die Richtung, in der euer Herz schlägt“, „wie der Uhrzeiger um 3 Uhr“, Kinderschritte statt Meter, Spielplätze und Kunstwerke an der Ecke, Straßenschild-Rätsel. Ein Hinweis nach dem anderen, per GPS automatisch weiter, mit Auflösen-Knopf; wird beim Tourstart für offline gespeichert
 - **Familien-Momente**: an etwa jeder dritten Station ein gemeinsames Spiel (Mini-Versteckspiel, Lillis Freeze-Tanz, Grimassen-Selfie, Geräusche-Detektive, Komplimente-Runde u. a.) mit Timer, Musik oder Foto
 - **Gamification**: Punkte, Hinweise mit Abzug, Bonus ohne Hilfe, 23 Abzeichen, Ränge, Sammelalbum, Urkunde
 - **Tour teilen**: Eine geplante oder gespielte Tour als Link weitergeben; Freunde spielen genau dieselbe Route und vergleichen Punkte

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { POIS, ROUTE_STATIONS } from '../data';
 import { generateRoute } from './route';
+import { START_POINTS } from '../data/districts';
 import { seasonFor, seasonNote, WET_PLAYGROUNDS } from './season';
 
 const start: [number, number] = [53.59078, 10.01519];
@@ -40,5 +41,13 @@ describe('Jahreszeiten', () => {
       wetNormal += generateRoute(ROUTE_STATIONS, POIS, { ...base, seed }).stops.filter((s) => s.kind === 'station' && s.station.categories.includes('wasser')).length;
     }
     expect(wetSummer).toBeGreaterThanOrEqual(wetNormal);
+  });
+  it('plant immer ein Schatz-Finale ein, wenn eines gewünscht ist', () => {
+    for (const sp of START_POINTS)
+      for (const minutes of [60, 120])
+        for (const seed of [1, 2, 3, 4, 5, 6]) {
+          const r = generateRoute(ROUTE_STATIONS, POIS, { districts: [sp.district], start: sp.coords, minutes, kmh: 3, includeQuiet: true, includePause: true, seed, cache: true, season: seasonFor(new Date('2026-07-10T11:00:00+02:00'), minutes, sp.coords) });
+          expect(r.stops.some((s) => s.kind === 'final'), `${sp.id} ${minutes} ${seed}`).toBe(true);
+        }
   });
 });

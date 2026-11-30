@@ -1399,3 +1399,25 @@ html[data-power] *, html[data-power] *::before { -webkit-backdrop-filter: none !
 .gallery img.fade { animation: imgIn 0.7s var(--glide) both; }
 @keyframes imgIn { from { opacity: 0; filter: blur(8px); transform: scale(1.02); } to { opacity: 1; filter: none; transform: none; } }
 .play-head .back-btn { width: 36px; height: 36px; }
+
+/* Weg-Rätsel */
+.way-riddle { display: flex; flex-direction: column; gap: 10px; }
+.way-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.way-count { font-size: 13px; font-weight: 800; color: var(--label2); }
+.way-dots { display: flex; gap: 4px; }
+.way-dots i { flex: 1; height: 5px; border-radius: 3px; background: rgba(19, 18, 18, 0.1); transition: background-color 0.4s var(--glide); }
+.way-dots i.done { background: var(--leaf); }
+.way-dots i.now { background: var(--sun); }
+.way-body { display: flex; flex-direction: column; gap: 8px; animation: navInRight 0.35s var(--glide) backwards; }
+.way-text { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.35; }
+.way-sign { background: rgba(253, 233, 195, 0.75); border-radius: 14px; padding: 8px 12px; font-size: 14px; font-weight: 700; }
+.way-solution { color: var(--leaf); font-weight: 800; font-size: 16px; animation: navInSoft 0.3s var(--glide) backwards; }
+.way-solve { align-self: flex-start; }
+.way-nav { display: flex; align-items: center; gap: 8px; }
+.way-nav .way-next { flex: 1; }
+.way-nav .btn.small:first-child { width: 48px; min-width: 48px; padding: 0; font-size: 22px; }
+.way-credit { font-size: 12px; color: var(--label2); }
+.way-nav .btn.small { min-height: 46px; }
+.way-nav .btn.small:first-child { width: 46px; min-width: 46px; }
+.way-nav .icon-btn { width: 46px; height: 46px; }
+.way-solve { min-height: 44px; }

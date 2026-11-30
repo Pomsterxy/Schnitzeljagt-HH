@@ -386,18 +386,25 @@ function planRoute(all: Station[], pois: Poi[], opt: RouteOptions): Route {
     if (!opt.cache || !base.length) return base;
     const last = coordsOf(base[base.length - 1]);
     const used = new Set(base.map((s) => (s.kind === 'station' ? s.station.id : s.poi.id)));
-    let best: Poi | null = null;
-    let bestScore = Infinity;
-    for (const p of pauseList) {
-      if (p.kind !== 'spielplatz' || used.has(p.id)) continue;
-      const d = distance(last, p.coords);
-      if (d < 100 || d > Math.min(maxLeg, 800)) continue;
-      const score = Math.abs(d - 250) + rand() * 60;
-      if (score < bestScore) {
-        bestScore = score;
-        best = p;
+    const pick = (list: Poi[], minD: number, allowUsed = false): Poi | null => {
+      let best: Poi | null = null;
+      let bestScore = Infinity;
+      for (const p of list) {
+        if (p.kind !== 'spielplatz' || (!allowUsed && used.has(p.id))) continue;
+        const d = distance(last, p.coords);
+        if (d < minD || d > Math.min(maxLeg, 800)) continue;
+        const score = Math.abs(d - 250) + rand() * 60;
+        if (score < bestScore) {
+          bestScore = score;
+          best = p;
+        }
       }
-    }
+      return best;
+    };
+    // Lieber ein Spielplatz 100–500 m weiter; sonst einer näher dran oder knapp hinter der Stadtteilgrenze –
+    // Hauptsache, der versprochene Schatz fehlt nicht
+    // (zur Not am Spielplatz, an dem schon Pause war)
+    const best = pick(pauseList, 100) ?? pick(pois, 100) ?? pick(pois, 25) ?? pick(pois, 25, true);
     return best ? [...base, { kind: 'final', poi: best }] : base;
   };
 
