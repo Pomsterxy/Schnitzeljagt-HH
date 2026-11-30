@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Home } from './screens/Home';
 const Setup = lazy(() => import('./screens/Setup').then((m) => ({ default: m.Setup })));
 const Play = lazy(() => import('./screens/Play').then((m) => ({ default: m.Play })));
@@ -46,8 +46,22 @@ export default function App() {
   });
   // Richtung des letzten Wechsels (für die CSS-Animation, falls es keine View Transitions gibt)
   const [dir, setDir] = useState<NavDir | 'vt'>('fade');
-  const setScreen = (to: Screen) => {
-    if (to === screen) return;
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  /**
+   * Bildschirm wechseln. Jeder Wechsel landet im Browser-Verlauf, damit die Zurück-Taste/-Geste
+   * des Handys eine Seite zurückgeht (statt die App zu verlassen). Tab-Wechsel ersetzen den Eintrag.
+   */
+  const setScreen = (to: Screen, fromHistory = false) => {
+    const from = screenRef.current;
+    if (to === from) return;
+    if (!fromHistory) {
+      const idx = (history.state as { idx?: number } | null)?.idx ?? 0;
+      if (DEPTH[to] === 0 && DEPTH[from] === 0) history.replaceState({ screen: to, idx }, '');
+      else history.pushState({ screen: to, idx: idx + 1 }, '');
+    }
+    screenRef.current = to;
+    const screen = from;
     const d = dirFor(screen, to);
     // Tab-Wechsel: die Tab-Leiste bleibt stehen, ihr Pill gleitet; der Inhalt gleitet per CSS
     if (DEPTH[to] === 0 && DEPTH[screen] === 0) {
@@ -60,10 +74,29 @@ export default function App() {
     transition(() => setScreenNow(to), d);
   };
 
+  // Startzustand im Verlauf merken (und Einladungs-/Ergebnis-Code aus der Adresse nehmen)
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    if (q.has('tour') || q.has('result')) history.replaceState(null, '', location.pathname);
+    history.replaceState({ screen: screenRef.current, idx: 0 }, '', q.has('tour') || q.has('result') ? location.pathname : undefined);
+    const onPop = (e: PopStateEvent) => {
+      let to = ((e.state as { screen?: Screen } | null)?.screen ?? 'home') as Screen;
+      const g = getGame();
+      const running = !!g && !g.finishedAt && g.index < g.stops.length;
+      // Ziele, die es nicht mehr gibt, führen zur Startseite
+      if ((to === 'play' && !running) || (to === 'finish' && !g?.finishedAt) || to === 'compare' || to === 'setup') to = 'home';
+      setShared(null);
+      setScreen(to, true);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /** Eine Seite zurück: wie die Zurück-Taste des Handys, sonst zur Startseite */
+  const goBack = () => {
+    if (((history.state as { idx?: number } | null)?.idx ?? 0) > 0) history.back();
+    else setScreen('home');
+  };
 
   useEffect(() => {
     // ?test=1 schaltet den Testmodus ein (Standort simulieren)
@@ -103,7 +136,7 @@ export default function App() {
       );
       break;
     case 'play':
-      content = <Play onFinish={() => setScreen('finish')} onHome={() => setScreen('home')} />;
+      content = <Play onFinish={() => setScreen('finish')} onHome={() => setScreen('home')} onBack={goBack} />;
       break;
     case 'compare':
       content = (
